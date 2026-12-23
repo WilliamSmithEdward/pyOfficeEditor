@@ -447,8 +447,8 @@ class _Fit:
         self.coefficients = coefficients
         self.intercept = mean_y
         if constant:
-            for coefficient, mean in zip(coefficients, means, strict=True):
-                self.intercept = subtract(self.intercept, multiply(coefficient, mean))
+            for coefficient, x_mean in zip(coefficients, means, strict=True):
+                self.intercept = subtract(self.intercept, multiply(coefficient, x_mean))
         else:
             self.intercept = 0.0
         self.residual = residual
