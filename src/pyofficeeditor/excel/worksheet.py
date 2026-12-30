@@ -5141,7 +5141,7 @@ def _as_cell(reference: str | CellRef) -> CellRef:
 
 
 def _now() -> dt.datetime:
-    return dt.datetime.now(dt.timezone.utc)
+    return dt.datetime.now(dt.UTC)
 
 
 def _as_number(raw: str | None) -> int | None:

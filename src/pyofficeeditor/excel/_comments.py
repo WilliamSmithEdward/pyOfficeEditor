@@ -436,7 +436,7 @@ def parse_moment(raw: str | None) -> dt.datetime | None:
     fraction = found.group(7) or "0"
     microseconds = int((fraction + "000000")[:6])
     try:
-        return dt.datetime(year, month, day, hour, minute, second, microseconds, tzinfo=dt.timezone.utc)
+        return dt.datetime(year, month, day, hour, minute, second, microseconds, tzinfo=dt.UTC)
     except ValueError:
         return None
 
@@ -445,7 +445,7 @@ def format_moment(moment: dt.datetime) -> str:
     """A moment as Excel writes ``dT``: UTC, to the hundredth of a second.
     A moment with no time zone is taken as UTC already."""
     if moment.tzinfo is not None:
-        moment = moment.astimezone(dt.timezone.utc)
+        moment = moment.astimezone(dt.UTC)
     return moment.strftime("%Y-%m-%dT%H:%M:%S") + f".{moment.microsecond // 10000:02d}"
 
 
