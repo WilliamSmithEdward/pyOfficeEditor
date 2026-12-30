@@ -1732,7 +1732,7 @@ def test_excel_reads_the_threads_this_library_writes(
     one moment by their ids, so their order is part of what it checks."""
     target = tmp_path / "threads.xlsx"
     shutil.copy(live_sample_xlsx, target)
-    when = dt.datetime(2026, 9, 22, 18, 30, tzinfo=dt.timezone.utc)
+    when = dt.datetime(2026, 9, 22, 18, 30, tzinfo=dt.UTC)
     with Workbook.open(target) as book:
         data = book["Data"]
         data.add_threaded_comment("C3", "first line\nsecond line", author="Ada", when=when)

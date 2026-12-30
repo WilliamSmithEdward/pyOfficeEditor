@@ -24,7 +24,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04]
-        python-version: ["3.10.21", "3.11.16", "3.12.14", "3.13.15", "3.14.7"]
+        python-version: ["3.11.16", "3.12.14", "3.13.15", "3.14.7"]
         include:
           # Extra OS coverage on one stable Python version. Not pinned to
           # a patch release: 3.12 now ships security fixes as source only,

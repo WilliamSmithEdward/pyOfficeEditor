@@ -272,7 +272,7 @@ class TestWritingValues:
             book["Data"]["J8"].value = [1, 2, 3]  # type: ignore[assignment]
 
     def test_a_timezone_aware_datetime_is_refused(self, book: Workbook) -> None:
-        aware = dt.datetime(2026, 7, 4, 12, 0, tzinfo=dt.timezone.utc)
+        aware = dt.datetime(2026, 7, 4, 12, 0, tzinfo=dt.UTC)
         with pytest.raises(ValueError, match="no Excel serial"):
             book["Data"]["J9"].value = aware
 

@@ -276,7 +276,7 @@ None of the five restricts anything OOXML is allowed to contain.
 pip install pyOfficeEditor
 ```
 
-Python 3.10 or newer. No runtime dependencies.
+Python 3.11 or newer. No runtime dependencies.
 
 ## Three things Excel does that catch readers out
 

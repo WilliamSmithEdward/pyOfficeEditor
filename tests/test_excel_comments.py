@@ -57,7 +57,7 @@ EXCELS_PERSONS = (
     '<person displayName="Ada" id="{0FB1E72A-1D4A-4F0E-9AAA-118B4066800E}" userId="Ada" providerId="None"/>'
     "</personList>"
 )
-LATER = dt.datetime(2026, 9, 22, 18, 30, tzinfo=dt.timezone.utc)
+LATER = dt.datetime(2026, 9, 22, 18, 30, tzinfo=dt.UTC)
 
 
 @pytest.fixture(scope="module")
@@ -325,7 +325,7 @@ def with_excels_threads(sheet: Worksheet) -> None:
 class TestReadingThreads:
     def test_excels_markup(self, data: Worksheet) -> None:
         with_excels_threads(data)
-        at = dt.timezone.utc
+        at = dt.UTC
         assert data.threaded_comments == [
             ThreadedComment("B2", "resolved one", "Ada", dt.datetime(2026, 9, 23, 2, 58, 8, 550000, at), resolved=True),
             ThreadedComment(
@@ -471,7 +471,7 @@ class TestThreadsMoving:
 class TestMoments:
     def test_excels_form(self) -> None:
         moment = parse_moment("2026-09-23T02:59:22.45")
-        assert moment == dt.datetime(2026, 9, 23, 2, 59, 22, 450000, dt.timezone.utc)
+        assert moment == dt.datetime(2026, 9, 23, 2, 59, 22, 450000, dt.UTC)
         assert moment is not None and format_moment(moment) == "2026-09-23T02:59:22.45"
 
     def test_another_zone_is_turned_to_utc(self) -> None:

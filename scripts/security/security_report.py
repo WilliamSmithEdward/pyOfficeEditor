@@ -363,7 +363,7 @@ def main(argv: list[str] | None = None) -> int:
         for path in sorted(args.sarif_dir.glob("*.sarif"))
     ]
     outcome = check(scans, accepted, accepted_notices, args.require)
-    text = report(outcome, provenance(dt.datetime.now(dt.timezone.utc)))
+    text = report(outcome, provenance(dt.datetime.now(dt.UTC)))
     args.out.write_text(text, encoding="utf-8")
     sys.stdout.write(text)
     return 0 if outcome.passed else 1
