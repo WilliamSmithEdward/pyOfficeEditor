@@ -105,6 +105,7 @@ typeCheckingMode = "strict"
 [tool.ruff]
 line-length = 120
 target-version = "py311"
+extend-exclude = [".github"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "B", "UP", "SIM", "I", "RUF", "PIE", "C4", "PERF", "N", "TC", "RET", "TRY"]
